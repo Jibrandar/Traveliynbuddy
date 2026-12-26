@@ -226,6 +226,4 @@ for(const field of ['address','email','phone']){
   target.append(link);
  }
 }
-const contactForm=$('#contact-form');
-contactForm.action='https://formsubmit.co/'+ENQUIRY_EMAIL.trim();
 reveal('#contact-form,.contact-info');

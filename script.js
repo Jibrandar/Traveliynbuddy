@@ -3,27 +3,22 @@ const $ = s=>document.querySelector(s);
 const modal=$('dialog'),content=$('article');
 $('.close').onclick=()=>modal.close();
 function show(html){
- content.innerHTML=html;
+ content.hidden=html===null;
+ $('#booking-panel').hidden=!content.hidden;
+ content.innerHTML=html??'';
  if(!modal.open) modal.showModal();
  modal.scrollTop=0;
  $('.close').focus();
 }
 function duration(days){return (days.length-1)+' nights / '+days.length+' days'}
 function book(i){
- show(`<div class="label">Booking enquiry</div><h2>Plan your trip</h2>
- <form method="post" action="https://formsubmit.co/${ENQUIRY_EMAIL.trim()}">
- <input type="hidden" name="_subject" value="Traveliyn Buddy | New trip enquiry">
- <input type="hidden" name="_template" value="table">
- <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
- <label>Package<select name="package"><option>Custom trip</option>${trips.map((t,n)=>`<option ${i===n?'selected':''}>${t.name}</option>`).join('')}</select></label>
- <div class="pair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
- <label>Email<input name="email" type="email" autocomplete="email" required></label></div>
- <label>Phone or WhatsApp (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
- <div class="pair"><label>Arrival date<input name="arrival" required type="date" min="${new Date(Date.now()+19800000).toISOString().slice(0,10)}"></label>
- <label>Travellers<input name="people" required min="1" type="number" value="2"></label></div>
- <label>Pickup point and preferences<textarea name="notes" placeholder="e.g. Srinagar airport, a night on Dal Lake"></textarea></label>
- <p>No payment is taken. Your trip is confirmed only after the agency responds.</p>
- <button type="submit" class="green">Send enquiry</button></form>`);
+ const form=$('#booking-form');
+ const packages=form.elements.namedItem('package');
+ packages.options.length=1;
+ trips.forEach(trip=>packages.add(new Option(trip.name,trip.name)));
+ packages.selectedIndex=trips[i]?Number(i)+1:0;
+ form.elements.namedItem('arrival').min=new Date(Date.now()+19800000).toISOString().slice(0,10);
+ show(null);
 }
 
 function whatsappLink(message){
