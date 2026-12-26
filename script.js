@@ -24,8 +24,8 @@ function book(i){
  <label>Pickup point and preferences<textarea name="notes" placeholder="e.g. Srinagar airport, a night on Dal Lake"></textarea></label>
  <p>${ENQUIRY_EMAIL?'Your enquiry will be sent to Traveliyn Buddy via FormSubmit.':'Prepare a message to copy or share with Traveliyn Buddy on WhatsApp.'} No payment is taken. Your trip is confirmed only after the agency responds.</p>
  <button class="green">${ENQUIRY_EMAIL?'Send enquiry':'Prepare enquiry'}</button></form>`);
- if(ENQUIRY_EMAIL){
-  $('dialog form').action='https://formsubmit.co/'+ENQUIRY_EMAIL.trim();
+ if(ENQUIRY_EMAIL.trim()){
+  connectEnquiry($('dialog form'));
   return;
  }
  $('dialog form').onsubmit=e=>{
@@ -63,3 +63,56 @@ document.addEventListener('DOMContentLoaded',()=>{
  button.innerHTML='<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.3" d="M5 23a13 13 0 1 1 4.5 4.2L3 29Z"/><path fill="currentColor" d="M11 8.8c.6 0 1 0 1.3.7l1.5 3.6c.2.5-.1.9-.5 1.4l-.9 1c-.2.3-.1.6.1.9a12 12 0 0 0 5.3 4.4c.5.2.8.1 1.1-.2l1.5-1.9c.3-.4.6-.4 1-.2l3.2 1.5c.5.2.6.4.5.9-.1 1.4-.6 2.4-1.9 3.1-1.5.8-3.3.6-5.3-.2C13.5 22 8.2 16.7 8 12.8c-.1-1.6.7-3 1.7-3.7.4-.3.7-.3 1.3-.3Z"/></svg>';
  document.body.append(button);
 });
+
+function connectEnquiry(form){
+ const endpoint='https://formsubmit.co/ajax/'+ENQUIRY_EMAIL.trim();
+ const button=form.querySelector('button');
+ const label=button.textContent;
+ const status=form.querySelector('p');
+ status.setAttribute('role','status');
+ const alternative=document.createElement('a');
+ alternative.textContent='Send via WhatsApp';
+ alternative.style.textDecoration='underline';
+ alternative.target='_blank';
+ alternative.rel='noopener noreferrer';
+ alternative.hidden=true;
+ form.append(alternative);
+ function clearAlternative(){
+  alternative.hidden=true;
+  alternative.removeAttribute('href');
+ }
+ form.addEventListener('input',clearAlternative);
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  if(button.disabled)return;
+  const data=new FormData(form);
+  if(data.get('_honey'))return;
+  clearAlternative();
+  const fields=Array.from(form.elements).filter(field=>!field.disabled);
+  fields.forEach(field=>field.disabled=true);
+  button.textContent='Sending...';
+  status.textContent='Sending your enquiry. Please keep this page open.';
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
+  try{
+   const response=await fetch(endpoint,{
+    method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal
+   });
+   if(!response.ok)throw new Error('Request failed');
+   const result=await response.json();
+   if(result.success!==true && result.success!=='true')throw new Error('Unconfirmed');
+   form.reset();
+   status.textContent='Thank you! Your enquiry was submitted. We will contact you to confirm the details.';
+  }catch{
+   status.textContent='We could not confirm submission. Your details are still here. Retry or use WhatsApp.';
+   const details=Array.from(data).filter(([key,value])=>!key.startsWith('_') && value)
+    .map(([key,value])=>key+': '+value).join('\n');
+   alternative.href=whatsappLink('Hello Traveliyn Buddy, here is my enquiry.\n'+details);
+   alternative.hidden=false;
+  }finally{
+   clearTimeout(timer);
+   fields.forEach(field=>field.disabled=false);
+   button.textContent=label;
+  }
+ };
+}
