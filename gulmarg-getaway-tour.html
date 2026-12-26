@@ -18,7 +18,7 @@
 <script defer src="content/packages.js"></script><script defer src="script.js?v=html-forms"></script><script defer src="booking.js"></script>
 <link rel="icon" type="image/png" sizes="500x500" href="images/traveliyn-buddy.png">
 <link rel="apple-touch-icon" href="images/traveliyn-buddy.png">
-<link rel="preconnect" href="https://formsubmit.co" crossorigin>
+<link rel="preconnect" href="https://api.web3forms.com">
 </head>
 <body class="tour"><nav><a class="brand" href="index.html"><img class="site-logo" src="images/traveliyn-buddy.png" width="500" height="500" alt="Traveliyn Buddy"></a><a href="index.html#packages">All packages</a></nav>
 <main data-trip-id="gulmarg-getaway" id="tour-content">
@@ -33,11 +33,11 @@
 <footer><a href="index.html" class="brand"><img class="site-logo" src="images/traveliyn-buddy.png" width="500" height="500" alt="Traveliyn Buddy"></a><span>Traveliyn Buddy · Kashmir</span> <a href="index.html#gallery">Photo gallery</a></footer>
 <dialog><button class="close" aria-label="Close">×</button><article></article>
 <article id="booking-panel" hidden><div class="label">Booking enquiry</div><h2>Plan your trip</h2>
- <form id="booking-form" method="post" action="https://formsubmit.co/traveliynbuddy@gmail.com">
- <input type="hidden" name="_captcha" value="false">
- <input type="hidden" name="_subject" value="Traveliyn Buddy | New trip enquiry">
- <input type="hidden" name="_template" value="table">
- <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+ <form id="booking-form" method="post" action="https://api.web3forms.com/submit">
+ <input type="hidden" name="access_key" value="eac6ffe3-fb8c-42e9-8aad-bcdb734d49a1">
+ <input type="hidden" name="subject" value="Traveliyn Buddy | New trip enquiry">
+ <input type="hidden" name="from_name" value="Traveliyn Buddy website">
+ <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
  <label>Package<select name="package"><option>Custom trip</option></select></label>
  <div class="pair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
  <label>Email<input name="email" type="email" autocomplete="email" required></label></div>

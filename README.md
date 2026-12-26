@@ -27,7 +27,7 @@ Copy a complete destination block and use a unique slug. Add its slug to the rel
 
 ## Email and publication
 
-Contact and booking forms use native HTML POST to FormSubmit. Update the action attributes in index.html, package.html and destination.html before rebuilding. CAPTCHA is disabled and the hidden honeypot remains enabled.
+Contact and booking forms use native HTML POST to Web3Forms. Update the public access_key fields in index.html, package.html and destination.html before rebuilding. CAPTCHA is disabled and the hidden honeypot remains enabled.
 
 Run **node check-content.cjs** from the project folder for an optional check with Node.js. Local edits are previews until you republish the website. Keep CNAME at the repository root for GitHub Pages. No changes to the application scripts are needed for routine content updates.
 

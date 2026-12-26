@@ -1,6 +1,6 @@
 const SLIDE_MS = 2000;
 
-// Public company details. These are separate from the FormSubmit recipient.
+// Public company details. These are separate from the Web3Forms recipient.
 const COMPANY = {
   address: "Bemina, Srinagar, Jammu & Kashmir, India",
   email: "traveliynbuddy@gmail.com",
