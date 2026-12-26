@@ -24,8 +24,8 @@
     <script defer src="content/packages.js"></script>
     <script defer src="content/destinations.js"></script>
     <script defer src="content/photos.js"></script>
-    <script defer src="script.js"></script>
-    <script defer src="home.js"></script>
+    <script defer src="script.js?v=direct-post"></script>
+    <script defer src="home.js?v=direct-post"></script>
     <script defer src="destinations.js"></script>
   <link rel="stylesheet" href="planning.css">
 <script defer src="content/planning.js"></script>
@@ -159,7 +159,7 @@
    <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h4l2 6-3 2q2 4 6 6l2-3 6 2v4q0 3-4 3C10 21 3 14 2 6q0-4 3-4Z"/></svg>Phone</dt><dd id="company-phone"></dd></div>
   </dl>
  </div>
- <form id="contact-form" method="post">
+ <form id="contact-form" method="post" action="https://formsubmit.co/traveliynbuddy@gmail.com">
   <h3>Leave a message</h3>
   <input type="hidden" name="_subject" value="Traveliyn Buddy | Contact form">
   <input type="hidden" name="_template" value="table">
@@ -168,8 +168,8 @@
   <label>Email<input type="email" name="email" autocomplete="email" required></label></div>
   <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
   <label>Message<textarea name="message" rows="4" required maxlength="1500" placeholder="How can we help?"></textarea></label>
-  <p>Prepare a message to copy or share on WhatsApp.</p>
-  <button class="green" disabled>Prepare message</button>
+  <p>Send your message directly to Traveliyn Buddy.</p>
+  <button class="green" type="submit">Send message</button>
  </form>
 </section>
     </main>
