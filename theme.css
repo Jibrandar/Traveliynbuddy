@@ -166,3 +166,8 @@ header .intro em{font-weight:460}
 @media(max-width:760px){#dots{max-width:min(51vw,240px)}}
 @media(max-width:360px){#dots{max-width:45vw}}
 @media(max-width:450px){.intro h1{font-size:clamp(49px,15vw,67px)}}
+
+.brand .site-logo{display:block;width:104px;height:auto;max-width:none;flex:none}
+footer .brand .site-logo{width:144px}
+.tour footer .brand .site-logo{width:88px}
+@media(max-width:850px){nav .brand .site-logo{width:88px}.tour footer .brand .site-logo{width:72px}}
