@@ -24,8 +24,8 @@
     <script defer src="content/packages.js"></script>
     <script defer src="content/destinations.js"></script>
     <script defer src="content/photos.js"></script>
-    <script defer src="script.js?v=direct-post"></script>
-    <script defer src="home.js?v=direct-post"></script>
+    <script defer src="script.js?v=html-forms"></script>
+    <script defer src="home.js?v=html-forms"></script>
     <script defer src="destinations.js"></script>
   <link rel="stylesheet" href="planning.css">
 <script defer src="content/planning.js"></script>
@@ -161,7 +161,8 @@
  </div>
  <form id="contact-form" method="post" action="https://formsubmit.co/traveliynbuddy@gmail.com">
   <h3>Leave a message</h3>
-  <input type="hidden" name="_subject" value="Traveliyn Buddy | Contact form">
+  <input type="hidden" name="_captcha" value="false">
+ <input type="hidden" name="_subject" value="Traveliyn Buddy | Contact form">
   <input type="hidden" name="_template" value="table">
   <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
   <div class="pair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
@@ -206,6 +207,21 @@
     <dialog>
       <button class="close" aria-label="Close">×</button>
       <article></article>
+<article id="booking-panel" hidden><div class="label">Booking enquiry</div><h2>Plan your trip</h2>
+ <form id="booking-form" method="post" action="https://formsubmit.co/traveliynbuddy@gmail.com">
+ <input type="hidden" name="_captcha" value="false">
+ <input type="hidden" name="_subject" value="Traveliyn Buddy | New trip enquiry">
+ <input type="hidden" name="_template" value="table">
+ <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+ <label>Package<select name="package"><option>Custom trip</option></select></label>
+ <div class="pair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+ <label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+ <label>Phone or WhatsApp (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+ <div class="pair"><label>Arrival date<input name="arrival" required type="date"></label>
+ <label>Travellers<input name="people" required min="1" type="number" value="2"></label></div>
+ <label>Pickup point and preferences<textarea name="notes" placeholder="e.g. Srinagar airport, a night on Dal Lake"></textarea></label>
+ <p>No payment is taken. Your trip is confirmed only after the agency responds.</p>
+ <button type="submit" class="green">Send enquiry</button></form></article>
     </dialog>
   </body>
 </html>

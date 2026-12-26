@@ -1,5 +1,3 @@
-// FormSubmit recipient for both forms. Slider speed is in milliseconds.
-const ENQUIRY_EMAIL = "traveliynbuddy@gmail.com";
 const SLIDE_MS = 2000;
 
 // Public company details. These are separate from the FormSubmit recipient.

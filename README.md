@@ -7,7 +7,7 @@ This is a static site. Open index.html in Chrome to preview it. No build, databa
 | content/packages.js | Cards, itineraries, booking choices and package details |
 | content/destinations.js | Destination cards and guides |
 | content/photos.js | Homepage slides and gallery, in display order |
-| content/settings.js | FormSubmit email and slider interval (2000 = two seconds) |
+| content/settings.js | Slider interval (2000 = two seconds) |
 | images/ | Photos and credits |
 | index.html | Homepage headings, About text, navigation and footer |
 | style.css | Colours, fonts and layout |
@@ -27,12 +27,12 @@ Copy a complete destination block and use a unique slug. Add its slug to the rel
 
 ## Email and publication
 
-Both forms post directly to FormSubmit. Keep ENQUIRY_EMAIL in content/settings.js and the fallback form action in index.html in sync. Confirm the FormSubmit activation email if prompted.
+Contact and booking forms use native HTML POST to FormSubmit. Update the action attributes in index.html, package.html and destination.html before rebuilding. CAPTCHA is disabled and the hidden honeypot remains enabled.
 
 Run **node check-content.cjs** from the project folder for an optional check with Node.js. Local edits are previews until you republish the website. Keep CNAME at the repository root for GitHub Pages. No changes to the application scripts are needed for routine content updates.
 
 ## Contact section
-Edit COMPANY in content/settings.js to set the public address, email and phone. Leave any value empty to keep it blank. The separate ENQUIRY_EMAIL setting routes both booking and contact submissions.
+Edit COMPANY in content/settings.js to set the public address, email and phone. Leave any value empty to keep it blank.
 
 Theme colours and visual overrides are in theme.css. Fonts and licenses are in fonts.
 
