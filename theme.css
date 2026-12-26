@@ -171,7 +171,3 @@ header .intro em{font-weight:460}
 footer .brand .site-logo{width:144px}
 .tour footer .brand .site-logo{width:88px}
 @media(max-width:850px){nav .brand .site-logo{width:88px}.tour footer .brand .site-logo{width:72px}}
-
-.enquiry-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
-.enquiry-actions .green{flex:1 1 160px;padding:14px 10px;font-size:15px}
-form .auto-email{background:transparent;color:#145b52;padding:8px 0;text-decoration:underline;font-size:14px}

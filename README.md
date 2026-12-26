@@ -27,7 +27,7 @@ Copy a complete destination block and use a unique slug. Add its slug to the rel
 
 ## Email and publication
 
-Leave ENQUIRY_EMAIL empty for copy and WhatsApp. To use FormSubmit, enter your business address in settings.js. It will be visible in the static files. Republish, send a test enquiry from the hosted page, activate via the email link and test delivery again.
+Both forms post directly to FormSubmit. Keep ENQUIRY_EMAIL in content/settings.js and the fallback form action in index.html in sync. Confirm the FormSubmit activation email if prompted.
 
 Run **node check-content.cjs** from the project folder for an optional check with Node.js. Local edits are previews until you republish the website. Keep CNAME at the repository root for GitHub Pages. No changes to the application scripts are needed for routine content updates.
 

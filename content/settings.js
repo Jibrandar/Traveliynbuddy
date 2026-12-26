@@ -1,4 +1,4 @@
-// Leave email empty for WhatsApp and copy. Slider speed is in milliseconds.
+// FormSubmit recipient for both forms. Slider speed is in milliseconds.
 const ENQUIRY_EMAIL = "traveliynbuddy@gmail.com";
 const SLIDE_MS = 2000;
 
