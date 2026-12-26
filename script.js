@@ -65,54 +65,58 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 function connectEnquiry(form){
- const endpoint='https://formsubmit.co/ajax/'+ENQUIRY_EMAIL.trim();
- const button=form.querySelector('button');
- const label=button.textContent;
+ const email=ENQUIRY_EMAIL.trim();
  const status=form.querySelector('p');
+ const submit=form.querySelector('button');
  status.setAttribute('role','status');
- const alternative=document.createElement('a');
- alternative.textContent='Send via WhatsApp';
- alternative.style.textDecoration='underline';
- alternative.target='_blank';
- alternative.rel='noopener noreferrer';
- alternative.hidden=true;
- form.append(alternative);
- function clearAlternative(){
-  alternative.hidden=true;
-  alternative.removeAttribute('href');
+ status.textContent='Choose WhatsApp or email, then press Send in the app. The automatic email service is currently unreliable.';
+ submit.textContent='Try automatic email';
+ submit.disabled=false;
+ submit.className='auto-email';
+ const actions=document.createElement('div');
+ actions.className='enquiry-actions';
+ actions.innerHTML='<button type="button" class="green">Open WhatsApp</button><button type="button" class="green">Open email app</button>';
+ submit.before(actions);
+ const [chat,mail]=actions.children;
+ chat.hidden=!COMPANY.whatsapp;
+ function sendViaApp(useChat){
+  if(!form.reportValidity())return;
+  const data=new FormData(form);
+  const lines=Array.from(data).filter(([key,value])=>!key.startsWith('_') && value)
+   .map(([key,value])=>key[0].toUpperCase()+key.slice(1)+': '+value);
+  const message='Hello Traveliyn Buddy,\n'+lines.join('\n');
+  status.textContent='Press Send in the app to complete your enquiry. If it did not open, try another option.';
+  if(useChat)window.open(whatsappLink(message),'_blank','noopener,noreferrer');
+  else location.href='mailto:'+email+'?subject='+encodeURIComponent(data.get('_subject'))+'&body='+encodeURIComponent(message);
  }
- form.addEventListener('input',clearAlternative);
+ chat.onclick=()=>sendViaApp(true);
+ mail.onclick=()=>sendViaApp(false);
  form.onsubmit=async event=>{
   event.preventDefault();
-  if(button.disabled)return;
+  if(submit.disabled)return;
   const data=new FormData(form);
   if(data.get('_honey'))return;
-  clearAlternative();
-  const fields=Array.from(form.elements).filter(field=>!field.disabled);
-  fields.forEach(field=>field.disabled=true);
-  button.textContent='Sending...';
-  status.textContent='Sending your enquiry. Please keep this page open.';
+  submit.disabled=true;
+  submit.textContent='Sending...';
+  status.textContent='Waiting for email confirmation. Your details will stay here.';
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),8000);
+  const timer=setTimeout(()=>controller.abort(),45000);
   try{
-   const response=await fetch(endpoint,{
-    method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal
+   const response=await fetch('https://formsubmit.co/ajax/'+email,{
+    method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},
+    body:JSON.stringify(Object.fromEntries(data)),signal:controller.signal
    });
    if(!response.ok)throw new Error('Request failed');
    const result=await response.json();
    if(result.success!==true && result.success!=='true')throw new Error('Unconfirmed');
-   form.reset();
-   status.textContent='Thank you! Your enquiry was submitted. We will contact you to confirm the details.';
+   if(JSON.stringify(Array.from(data))===JSON.stringify(Array.from(new FormData(form))))form.reset();
+   status.textContent='Your original enquiry was accepted for sending. We will contact you to confirm details.';
   }catch{
-   status.textContent='We could not confirm submission. Your details are still here. Retry or use WhatsApp.';
-   const details=Array.from(data).filter(([key,value])=>!key.startsWith('_') && value)
-    .map(([key,value])=>key+': '+value).join('\n');
-   alternative.href=whatsappLink('Hello Traveliyn Buddy, here is my enquiry.\n'+details);
-   alternative.hidden=false;
+   status.textContent='Email submission could not be confirmed. Use WhatsApp or your email app to send your enquiry.';
   }finally{
    clearTimeout(timer);
-   fields.forEach(field=>field.disabled=false);
-   button.textContent=label;
+   submit.disabled=false;
+   submit.textContent='Try automatic email';
   }
  };
 }
