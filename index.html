@@ -33,7 +33,7 @@
 
 <link rel="icon" type="image/png" sizes="500x500" href="images/traveliyn-buddy.png">
 <link rel="apple-touch-icon" href="images/traveliyn-buddy.png">
-<link rel="preconnect" href="https://formsubmit.co" crossorigin>
+<link rel="preconnect" href="https://api.web3forms.com">
 </head>
   <body>
     <header id="home">
@@ -159,12 +159,12 @@
    <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h4l2 6-3 2q2 4 6 6l2-3 6 2v4q0 3-4 3C10 21 3 14 2 6q0-4 3-4Z"/></svg>Phone</dt><dd id="company-phone"></dd></div>
   </dl>
  </div>
- <form id="contact-form" method="post" action="https://formsubmit.co/traveliynbuddy@gmail.com">
+ <form id="contact-form" method="post" action="https://api.web3forms.com/submit">
   <h3>Leave a message</h3>
-  <input type="hidden" name="_captcha" value="false">
- <input type="hidden" name="_subject" value="Traveliyn Buddy | Contact form">
-  <input type="hidden" name="_template" value="table">
-  <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+  <input type="hidden" name="access_key" value="eac6ffe3-fb8c-42e9-8aad-bcdb734d49a1">
+ <input type="hidden" name="subject" value="Traveliyn Buddy | Contact form">
+  <input type="hidden" name="from_name" value="Traveliyn Buddy website">
+  <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
   <div class="pair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
   <label>Email<input type="email" name="email" autocomplete="email" required></label></div>
   <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
@@ -208,11 +208,11 @@
       <button class="close" aria-label="Close">×</button>
       <article></article>
 <article id="booking-panel" hidden><div class="label">Booking enquiry</div><h2>Plan your trip</h2>
- <form id="booking-form" method="post" action="https://formsubmit.co/traveliynbuddy@gmail.com">
- <input type="hidden" name="_captcha" value="false">
- <input type="hidden" name="_subject" value="Traveliyn Buddy | New trip enquiry">
- <input type="hidden" name="_template" value="table">
- <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+ <form id="booking-form" method="post" action="https://api.web3forms.com/submit">
+ <input type="hidden" name="access_key" value="eac6ffe3-fb8c-42e9-8aad-bcdb734d49a1">
+ <input type="hidden" name="subject" value="Traveliyn Buddy | New trip enquiry">
+ <input type="hidden" name="from_name" value="Traveliyn Buddy website">
+ <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
  <label>Package<select name="package"><option>Custom trip</option></select></label>
  <div class="pair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
  <label>Email<input name="email" type="email" autocomplete="email" required></label></div>
