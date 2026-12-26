@@ -1,660 +1,217 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>TraveliynBuddy</title>
-
-<link rel="stylesheet" href="style.css">
-<link
-rel="stylesheet"
-href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-/>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preload" as="font" href="fonts/fraunces-italic.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="fonts/fraunces-normal.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="fonts/manrope-normal.woff2" type="font/woff2" crossorigin>
+    <title>Kashmir, Jammu &amp; Ladakh Tour Packages | Traveliyn Buddy</title>
+<link rel="canonical" href="https://www.traveliynbuddy.com/">
+<meta name="description" content="Compare Kashmir, Jammu and Ladakh itineraries by route and duration. Explore Srinagar, Gulmarg, Vaishno Devi and Leh, then request a custom trip quote.">
+<meta name="robots" content="max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Kashmir, Jammu &amp; Ladakh Tour Packages | Traveliyn Buddy">
+<meta property="og:description" content="Compare Kashmir, Jammu and Ladakh itineraries by route and duration. Explore Srinagar, Gulmarg, Vaishno Devi and Leh, then request a custom trip quote.">
+<meta property="og:url" content="https://www.traveliynbuddy.com/">
+<meta property="og:image" content="https://www.traveliynbuddy.com/images/dal.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traveliyn Buddy">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TravelAgency","@id":"https://www.traveliynbuddy.com/#agency","name":"Traveliyn Buddy","url":"https://www.traveliynbuddy.com/","telephone":"+91 9797969401","email":"traveliynbuddy@gmail.com","address":"Bemina, Srinagar, Jammu & Kashmir, India"},{"@type":"WebSite","@id":"https://www.traveliynbuddy.com/#site","name":"Traveliyn Buddy","url":"https://www.traveliynbuddy.com/","publisher":{"@id":"https://www.traveliynbuddy.com/#agency"}}]}</script>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="theme.css">
+    <script defer src="content/settings.js"></script>
+    <script defer src="content/packages.js"></script>
+    <script defer src="content/destinations.js"></script>
+    <script defer src="content/photos.js"></script>
+    <script defer src="script.js"></script>
+    <script defer src="home.js"></script>
+    <script defer src="destinations.js"></script>
+  <link rel="stylesheet" href="planning.css">
+<script defer src="content/planning.js"></script>
+<script defer src="planning.js"></script>
 <link rel="shortcut icon" href="https://res.cloudinary.com/devdcurg6/image/upload/v1785557227/WhatsApp_Image_2026-08-01_at_8.03.30_AM_olm7h7.png" type="image/x-icon">
-
 </head>
-
-<body>
-
-
-<header class="navbar">
-
-    <div class="logo">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1785557227/WhatsApp_Image_2026-08-01_at_8.03.30_AM_olm7h7.png" alt="Company Logo">
-    </div>
-
-    <nav>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#destinations">Destinations</a></li>
-            <li><a href="#packages">Packages</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="menu-toggle" id="menuToggle">
-      ☰
-    </div>
-    </nav>
-
-</header>
-
-
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <h1>Explore The Beauty Of Kashmir</h1>
-
-        <p>
-            Discover breathtaking destinations, unforgettable experiences,
-            and perfectly crafted journeys with our premium travel services.
+  <body>
+    <header id="home">
+      <img
+        id="cover"
+        src="images/dal.jpg"
+        alt="Shikaras on Dal Lake"
+        fetchpriority="high"
+      />
+      <nav>
+        <a class="brand" href="#home"
+          ><svg width="56" height="48" viewBox="0 0 60 48" aria-hidden="true">
+            <circle fill="#ffbc58" cx="38" cy="13" r="10" />
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linejoin="round"
+              d="M2 37 22 7l13 20 7-10 16 20H2Zm12-18 8 2 5-6M10 43h40"
+            /></svg
+          ><span>Traveliyn <small>Buddy</small></span></a
+        >
+        <div id="links">
+          <a href="#home">Home</a><a href="#packages">Tour packages</a
+          ><a href="#destinations">Destinations</a><a href="#gallery">Gallery</a
+          ><a href="#about">About us</a><a href="#contact">Contact us</a>
+        </div>
+        <button class="gold plan">Plan my trip</button
+        ><button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="links"
+          aria-label="Menu"
+        >
+          ☰
+        </button>
+      </nav>
+      <div class="intro">
+        <div class="label">Local travel agency in Kashmir</div>
+        <h1>Discover <em id="region">Kashmir</em></h1>
+        <p id="description">
+          Glide across Dal Lake in a shikara, wander through Mughal gardens and
+          wake up to the peaks of Gulmarg.
         </p>
-
-        <div class="hero-buttons">
-
-            <a href="#packages" class="btn-primary">Explore Tours</a>
-
-            <a href="#contact" class="btn-secondary">Book Now</a>
-
-        </div>
-
-    </div>
-
-</section>
-
-<section class="destinations" id="destinations">
-
-  <div class="section-title">
-    <h2>Popular Destinations</h2>
-    <p>Discover the most beautiful places to visit.</p>
-  </div>
-
-  <div class="swiper destinations-slider">
-    <div class="swiper-wrapper">
-
-      <div class="swiper-slide destination-card">
-        <div class="destination-inner">
-          <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049361/srinagar_etguxe.webp" alt="Srinagar">
-          <div class="destination-overlay">
-            <h3>Srinagar</h3>
-          </div>
+        <a href="#packages" class="gold">Explore packages</a>
+      </div>
+      <div class="bar">
+        <span id="location" aria-live="polite"></span>
+        <div class="controls">
+          <button aria-label="Previous destination">‹</button>
+          <div id="dots"></div>
+          <button aria-label="Next destination">›</button>
         </div>
       </div>
-      <div class="swiper-slide destination-card">
-        <div class="destination-inner">
-          <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049349/gulmarg_livg7i.webp" alt="Gulmarg">
-          <div class="destination-overlay">
-            <h3>Gulmarg</h3>
-          </div>
-        </div>
-      </div>
-      <div class="swiper-slide destination-card">
-        <div class="destination-inner">
-          <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049353/pahalgam_a3qi8u.webp" alt="Pahalgam">
-          <div class="destination-overlay">
-            <h3>Pahalgam</h3>
-          </div>
-        </div>
-      </div>
-      <div class="swiper-slide destination-card">
-        <div class="destination-inner">
-          <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049359/sonamarg_yek2ix.webp" alt="Sonmarg">
-          <div class="destination-overlay">
-            <h3>Sonmarg</h3>
-          </div>
-        </div>
-      </div>
-      <div class="swiper-slide destination-card">
-        <div class="destination-inner">
-          <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049367/yusmarg_wb3dam.webp" alt="Yusmarg">
-          <div class="destination-overlay">
-            <h3>Yusmarg</h3>
-          </div>
-        </div>
-      </div>
-      <div class="swiper-slide destination-card">
-        <div class="destination-inner">
-          <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049347/doodhpatri_bryvxp.webp" alt="Doodhpatri">
-          <div class="destination-overlay">
-            <h3>Doodhpatri</h3>
-          </div>
-        </div>
-      </div>
-      <div class="swiper-slide destination-card">
-        <div class="destination-inner">
-          <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049351/gurez_valley_xveeif.webp" alt="Gurez Valley">
-          <div class="destination-overlay">
-            <h3>Gurez Valley</h3>
-          </div>
-        </div>
-      </div>
-      <div class="swiper-slide destination-card">
-        <div class="destination-inner">
-          <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049350/bangus_valley_gzuifj.webp" alt="Bangus Valley">
-          <div class="destination-overlay">
-            <h3>Bangus Valley</h3>
-          </div>
-        </div>
-      </div>
-      <div class="swiper-slide destination-card">
-        <div class="destination-inner">
-          <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049350/ladakh_k2acwn.webp" alt="Leh Ladakh">
-          <div class="destination-overlay">
-            <h3>Leh Ladakh</h3>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-</section>
-
-<section class="packages" id="packages">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>Our Tour Packages</h2>
-      <p>Explore the beauty of Kashmir with our carefully crafted travel packages.</p>
-    </div>
-
-    <div class="packages-grid">
-
-      <!-- Package 1 -->
-      <div class="package-card">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049354/package_1_cy8iw2.webp" alt="Kashmir Tour">
-        <div class="package-info">
-          <h3>PEEK INTO PARADISE</h3>
-          <span class="duration">4 Days / 3 Nights</span>
-          <p>Experience Srinagar, Gulmarg and Pahalgam with beautiful landscapes.</p>
-          <div class="package-footer">
-            
-            <a href="#packages" class="btn book-btn" data-package="PEEK INTO PARADISE">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Package 2 -->
-      <div class="package-card">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049361/sumaid-pal-singh-bakshi-pAvK_EZMg4Q-unsplash_pronyp.webp" alt="Gulmarg Tour">
-        <div class="package-info">
-          <h3>MARVELLOUS KASHMIR TOUR</h3>
-          <span class="duration">5 Days / 4 Nights</span>
-          <p>Discover Kashmir's Winter Wonderland: Unforgettable Journey through Snowy Landscapes</p>
-          <div class="package-footer">
-            
-            <a href="#packages" class="btn book-btn" data-package="MARVELLOUS KASHMIR TOUR">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Package 3 -->
-      <div class="package-card">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049352/anubhav-sonker-YmfNszDqzPA-unsplash_aleo07.webp" alt="Ladakh Tour">
-        <div class="package-info">
-          <h3>KASHMIR FAMILY TOUR</h3>
-          <span class="duration">8 Days / 7 Nights</span>
-          <p>Treat your dear ones with serene landscape, rich culture and boundless adventures in Kashmir</p>
-          <div class="package-footer">
-            
-            <a href="#packages" class="btn book-btn" data-package="KASHMIR FAMILY TOUR">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="package-card">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049356/package_4_sc41xh.webp" alt="Ladakh Tour">
-        <div class="package-info">
-          <h3> TULIPS PARADISE TOUR</h3>
-          <span class="duration">6 Days / 5 Nights</span>
-          <p>Lock the beautiful moments of your life which you can spend in Kashmir with your dear ones</p>
-          <div class="package-footer">
-            
-            <a href="#packages" class="btn book-btn" data-package="TULIPS PARADISE TOUR">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="package-card">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049350/amarnath_fpcovf.webp" alt="Ladakh Tour">
-        <div class="package-info">
-          <h3>AMARNATH HOLY YATRA</h3>
-          <span class="duration">6 Days / 5 Nights</span>
-          <p>Experience the spiritual journey to the holy Amarnath Cave with our all-inclusive Amarnath Yatra package</p>
-          <div class="package-footer">
-            
-            <a href="#packages" class="btn book-btn" data-package="AMARNATH HOLY YATRA">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="package-card">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049351/package3-_qktsxl.webp" alt="Ladakh Tour">
-        <div class="package-info">
-          <h3>KASHMIR HONEYMOON JOY</h3>
-          <span class="duration">7 Days / 6 Nights</span>
-          <p>Enhance the romance in your marriage with the unparalleled options Kashmir provides</p>
-          <div class="package-footer">
-            
-            <a href="#packages" class="btn book-btn" data-package="KASHMIR HONEYMOON JOY">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-<div id="bookingModal" class="modal">
-
-  <div class="modal-content">
-
-    <span class="close">&times;</span>
-
-    <h2>Book Your Tour</h2>
-
-    <form  id="bookingForm" action="https://formsubmit.co/traveliynbuddy@gmail.com" method="POST">
-        <input type="text" name="package" id="packageName" placeholder="Package Name" readonly>
-        
-
-      <input type="text" name="name" id="name" placeholder="Your Name" required>
-      <input type="hidden" name="_captcha" value="false">
-      
-
-      <input type="email" name="email" id="email" placeholder="Your Email" required>
-
-      <input type="text" name="phone" id="phone" placeholder="Phone Number" required>
-
-      
-
-      <textarea name="message" id="message" placeholder="Your Travel Details"></textarea>
-
-      <button type="submit">Send Booking</button>
-
-    </form>
-
-  </div>
-
+    </header>
+    <main><div id="finder">
+ <form id="trip-search">
+ <label>Where to?<select name="region"><option value="All">All regions</option></select></label>
+ <label>Trip length<select name="length"><option value="">Any duration</option><option value="short">Up to 4 days</option><option value="medium">5–6 days</option><option value="long">7+ days</option></select></label>
+ <label>Starting point<select name="pickup"><option value="">Any city</option></select></label>
+ <button class="green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Find a trip</button>
+ </form>
 </div>
-<section class="about" id="about">
-
-  <div class="about-container">
-
-    <div class="about-image">
-      <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777050418/about_gq4uh7.webp" alt="About Travel">
-    </div>
-
-    <div class="about-content">
-
-      <h2>About Us</h2>
-
-      <p>
-        We are a passionate travel company dedicated to providing unforgettable
-        experiences across Kashmir and Ladakh. With years of experience in the
-        tourism industry, we help travelers explore the breathtaking beauty of
-        the Himalayas with comfort and reliability.
-      </p>
-
-      <p>
-        From customized tour packages to hotel bookings and transportation,
-        our team ensures every journey is smooth, safe, and memorable.
-      </p>
-
-      <div class="about-stats">
-
-        <div class="stat">
-          <h3>15+</h3>
-          <span>Years Experience</span>
+      <section id="packages">
+        <div class="label">Find your getaway</div>
+        <div class="row">
+          <h2>Kashmir, Jammu &amp; Ladakh tour packages</h2>
+          <div id="filters"></div>
         </div>
-
-        <div class="stat">
-          <h3>1000+</h3>
-          <span>Happy Travelers</span>
+        <div id="matches" hidden><span role="status"></span><button type="button">Clear search</button><button class="green plan">Custom trip</button></div><div id="cards"><section><h3><a href="kashmir-valley-classic-tour.html">Kashmir Valley Classic</a></h3><p>Drift past houseboats on Dal Lake, follow the Lidder River to Pahalgam and explore the meadows of Sonamarg on a day trip.</p></section>
+<section><h3><a href="vaishno-devi-yatra-tour.html">Vaishno Devi Yatra</a></h3><p>Stay two nights in Katra with a full day for the walk to Vaishno Devi and darshan. The route starts and ends in Jammu.</p></section>
+<section><h3><a href="leh-nubra-pangong-tour.html">Leh, Nubra &amp; Pangong</a></h3><p>Ease into the altitude with two nights in Leh, then visit Diskit monastery, the dunes of Hunder and the shores of Pangong.</p></section>
+<section><h3><a href="gulmarg-getaway-tour.html">Gulmarg Getaway</a></h3><p>Spend a night in Gulmarg with time for a gondola ride, then return to Srinagar for a houseboat stay. Gondola tickets need advance booking.</p></section>
+<section><h3><a href="kashmir-honeymoon-tour.html">Kashmir Honeymoon</a></h3><p>Pair a sunset shikara ride with two nights in Pahalgam. Spend a relaxed day in Aru Valley before heading into the hills of Gulmarg.</p></section>
+<section><h3><a href="katra-to-kashmir-tour.html">Katra to Kashmir</a></h3><p>Combine a pilgrimage from Katra with a stay in Pahalgam and day trips from Srinagar to Gulmarg and Sonamarg. Fly home from Srinagar.</p></section>
+<section><h3><a href="leh-nubra-escape-tour.html">Leh &amp; Nubra Escape</a></h3><p>Explore the confluence of the Indus and Zanskar, then cross Khardung La for a night in Nubra and a morning among the dunes.</p></section></div>
+      </section>
+      <section id="styles"><div class="label">Travel styles</div><h2>What brings you here?</h2><div id="styles-list"></div></section>
+<section id="destinations">
+        <div class="label">Destination guides</div>
+        <h2>Places to explore</h2>
+        <div id="guides"><section><h3><a href="srinagar-travel-guide.html">Srinagar</a></h3><p>Shikara rides, houseboats and gardens along Dal Lake.</p></section>
+<section><h3><a href="gulmarg-travel-guide.html">Gulmarg</a></h3><p>Mountain meadows and gondola views above the valley.</p></section>
+<section><h3><a href="pahalgam-travel-guide.html">Pahalgam</a></h3><p>Riverside walks and pine forests in the Lidder Valley.</p></section>
+<section><h3><a href="sonamarg-travel-guide.html">Sonamarg</a></h3><p>Wide meadows and mountain views along the Sindh River.</p></section>
+<section><h3><a href="katra-travel-guide.html">Katra</a></h3><p>A foothill town at the start of the Vaishno Devi pilgrimage.</p></section>
+<section><h3><a href="leh-travel-guide.html">Leh</a></h3><p>A mountain town and starting point for journeys across Ladakh.</p></section>
+<section><h3><a href="nubra-valley-travel-guide.html">Nubra Valley</a></h3><p>Sand dunes, village gardens and the hillside monastery at Diskit.</p></section>
+<section><h3><a href="pangong-lake-travel-guide.html">Pangong Lake</a></h3><p>Blue water framed by bare mountain ridges.</p></section></div>
+      </section>
+      <section id="gallery">
+        <div class="label">Travel gallery</div>
+        <div class="row">
+          <h2>Through the lens</h2>
+          <div class="gallery-actions">
+            <button id="autoplay">Pause</button>
+            <div class="controls">
+              <button aria-label="Previous photograph">‹</button
+              ><button aria-label="Next photograph">›</button>
+            </div>
+          </div>
         </div>
-
-        <div class="stat">
-          <h3>5⭐</h3>
-          <span>Google Rating</span>
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
+        <div id="photos" aria-label="Destination photos" role="group"></div>
+      </section>
+      <section id="seasons">
+ <div class="label">Seasonal guide</div>
+ <div class="row"><h2>When to visit Kashmir</h2><div id="season-buttons" role="group" aria-label="Choose a season"></div></div>
+ <div id="season-view"><img id="season-photo" loading="lazy" alt=""><div aria-live="polite"><strong id="months"></strong><h3 id="season-title"></h3><p id="season-text"></p><a class="gold" id="season-guide"></a></div></div>
 </section>
-<section class="why-us">
-
-  <div class="section-title">
-    <h2>Why Choose Us</h2>
-    <p>We provide the best travel experience with reliable services and unforgettable journeys.</p>
-  </div>
-
-  <div class="why-grid">
-
-    <div class="why-card">
-      <div class="icon">🌍</div>
-      <h3>Best Destinations</h3>
-      <p>We offer the most beautiful and popular destinations across Kashmir</p>
-    </div>
-
-    <div class="why-card">
-      <div class="icon">💰</div>
-      <h3>Best Price </h3>
-      <p>Our packages are affordable with the best services and no hidden charges.</p>
-    </div>
-
-    <div class="why-card">
-      <div class="icon">⭐</div>
-      <h3>Trusted by Travelers</h3>
-      <p>Thousands of happy travelers trust us for their unforgettable journeys.</p>
-    </div>
-
-    <div class="why-card">
-      <div class="icon">📞</div>
-      <h3>24/7 Support</h3>
-      <p>Our team is available anytime to help you with bookings and travel support.</p>
-    </div>
-
-  </div>
-
+<section id="about">
+        <div class="label">About Traveliyn Buddy</div>
+        <h2>Based in Kashmir</h2>
+        <p>
+          We plan journeys across Jammu, Kashmir and Ladakh. Tell us where you’d
+          like to start, how much time you have and who’s travelling. We’ll
+          tailor the route, stays and transfers around your plans.
+        </p>
+        <button class="gold plan">Plan my trip</button>
+      </section>
+    <section id="services"><div class="label">Why Traveliyn Buddy</div><h2>What we can arrange</h2><div class="three" id="service-list"></div></section>
+<section id="booking"><div class="label">How to book</div><h2>From enquiry to departure</h2><div id="steps" class="three"></div><button class="gold plan">Plan a custom trip</button></section>
+<section id="stories" hidden><div class="label">Traveller reviews</div><h2>Guest stories</h2><div id="reviews" class="three"></div></section>
+<section id="faq"><div><div class="label">Before you book</div><h2>Common questions</h2><a href="#contact">Ask us a question</a></div><div id="questions"></div></section>
+<section id="contact" aria-labelledby="contact-title">
+ <div class="contact-info">
+  <div class="label">Traveliyn Buddy</div>
+  <h2 id="contact-title">Contact us</h2>
+  <p>Have a question about a route, a stay or a custom trip? Tell us what you’re planning.</p>
+  <dl>
+   <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Office address</dt><dd id="company-address"></dd></div>
+   <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</dt><dd id="company-email"></dd></div>
+   <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h4l2 6-3 2q2 4 6 6l2-3 6 2v4q0 3-4 3C10 21 3 14 2 6q0-4 3-4Z"/></svg>Phone</dt><dd id="company-phone"></dd></div>
+  </dl>
+ </div>
+ <form id="contact-form" method="post">
+  <h3>Leave a message</h3>
+  <input type="hidden" name="_subject" value="Traveliyn Buddy | Contact form">
+  <input type="hidden" name="_template" value="table">
+  <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+  <div class="pair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+  <label>Email<input type="email" name="email" autocomplete="email" required></label></div>
+  <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+  <label>Message<textarea name="message" rows="4" required maxlength="1500" placeholder="How can we help?"></textarea></label>
+  <p>Prepare a message to copy or share on WhatsApp.</p>
+  <button class="green" disabled>Prepare message</button>
+ </form>
 </section>
-<section class="testimonials">
-
-  <div class="section-title">
-    <h2>What Our Travelers Say</h2>
-    <p>Real experiences from our happy customers.</p>
-  </div>
-
-  <div class="testimonial-grid">
-
-    <div class="testimonial-card">
-      <p class="review">
-        “My trip with Traveliyn Buddy was absolutely amazing! We got to visit so many incredible places like Srinagar, Sonamarg, Gulmarg, and Phalgam. The whole experience was so well organized, and everything went smoothly. I recommend traveling buddy for amazing experience”
-      </p>
-
-      <div class="client">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049349/client1_uflstt.webp" alt="client">
+    </main>
+    <footer>
+      <div class="foot-grid">
         <div>
-          <h4>Abhishek Chandel</h4>
-          <span>Delhi</span>
+          <a href="#home" class="brand">Traveliyn Buddy</a>
+          <p>Local trip planning for Jammu, Kashmir and Ladakh.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="#packages">Tour packages</a
+          ><a href="#destinations">Destinations</a
+          ><a href="#gallery">Photo gallery</a><a href="#about">About Traveliyn Buddy</a><a href="#contact">Contact us</a>
+        </div>
+        <div>
+          <h3>Destinations</h3>
+          <a href="#packages" data-area="Kashmir">Kashmir</a
+          ><a href="#packages" data-area="Jammu">Jammu</a
+          ><a href="#packages" data-area="Ladakh">Ladakh</a>
+        </div>
+        <div>
+          <h3>Planning a trip?</h3>
+          <p>Share your dates and travel preferences for a tailored quote.</p>
+          <button class="gold plan">Enquire now</button>
         </div>
       </div>
-
-      <div class="stars">★★★★★</div>
-    </div>
-
-
-    <div class="testimonial-card">
-      <p class="review">
-        “I visited Kashmir with my family and friends, And Kashmir is heaven on earth undoubtedly. But our travel guide made it even more smooth, secure, beautiful and mesmerising. Thank you Traveliyn Buddy Tour & Travels.
-I sincerely suggest everyone planning to visit Kashmir to contact them.”
-      </p>
-
-      <div class="client">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049349/client2_qo8udp.webp" alt="client">
-        <div>
-          <h4>Rekha Dwivedi</h4>
-          <span>Mumbai</span>
-        </div>
+      <div id="planning-links"><a href="#finder">Trip finder</a><a href="#styles">Travel styles</a><a href="#seasons">When to visit</a><a href="#services">Our services</a><a href="#booking">How to book</a><a href="#faq">FAQs</a></div><div class="foot-base">
+        <span>© Traveliyn Buddy</span
+        ><a href="images/credits.txt">Photo credits</a
+        ><a href="#home">Back to top</a>
       </div>
-
-      <div class="stars">★★★★★</div>
-    </div>
-
-
-    <div class="testimonial-card">
-      <p class="review">
-        “We were in kashmir for 10 days. Mr. Aamin was with us for all 10 days with his own all new Toyota glanza. Car was in very good condition. Very friendly and genuine person. He not only helped us in many ways but also guided on many spots as a local. Which proves very helpful.”
-      </p>
-
-      <div class="client">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049347/client3_dt5nbz.webp" alt="client">
-        <div>
-          <h4>Ankur Kushwaha</h4>
-          <span>Ahmedabad</span>
-        </div>
-      </div>
-
-      <div class="stars">★★★★★</div>
-    </div>
-
-    <div class="testimonial-card">
-      <p class="review">
-        “Best travel agency such a great experience with Traveliyn buddy tour and travels they provide best facilities to the customers highly recommended.”
-      </p>
-
-      <div class="client">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049345/client4_ugapr5.webp" alt="client">
-        <div>
-          <h4>Sonal Shukla</h4>
-          <span>Ahmedabad</span>
-        </div>
-      </div>
-
-      <div class="stars">★★★★★</div>
-    </div>
-
-    <div class="testimonial-card">
-      <p class="review">
-        “Best travel service we have used. Hotels, transport and support were excellent.Made our vacation memorable. I highly recommend them.”
-      </p>
-
-      <div class="client">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049348/client_5_kdawcn.webp" alt="client">
-        <div>
-          <h4>Ameyaa</h4>
-          <span>Ahmedabad</span>
-        </div>
-      </div>
-
-      <div class="stars">★★★★★</div>
-    </div>
-
-    <div class="testimonial-card">
-      <p class="review">
-        “Had an amazing Kashmir trip with Traveliyn Buddy. Everything was perfectly organized and the service was excellent, reliable, affordable, and very well organized.”
-      </p>
-
-      <div class="client">
-        <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049349/client6_clvrwg.webp" alt="client">
-
-        <div>
-          <h4>Shubham Mishra</h4>
-          <span>Ahmedabad</span>
-        </div>
-      </div>
-
-      <div class="stars">★★★★★</div>
-    </div>
-
-    
-
-  </div>
-
-</section>
-<section class="gallery" id="Gallery">
-
-  <div class="section-title">
-    <h2>Travel Gallery</h2>
-    <p>Explore the beauty of Kashmir through our travel moments.</p>
-  </div>
-
-  <div class="gallery-grid">
-
-  <div class="gallery-item">
-    <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049360/srinagargallery_b2migf.webp" alt="Kashmir">
-    <div class="gallery-overlay">Srinagar</div>
-  </div>
-
-  <div class="gallery-item">
-    <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049354/shankracharya_zhguru.webp" alt="Kashmir">
-    <div class="gallery-overlay">Shankracharya</div>
-  </div>
-
-  <div class="gallery-item">
-    <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049346/gulmarggallery_rh1qoq.webp" alt="Kashmir">
-    <div class="gallery-overlay">Gulmarg</div>
-  </div>
-
-  <div class="gallery-item">
-    <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049348/betaab_uwjcmb.webp" alt="Kashmir">
-    <div class="gallery-overlay">Betaab Valley</div>
-  </div>
-
-  <div class="gallery-item">
-    <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049362/thajwas_uuuruz.webp" alt="Kashmir">
-    <div class="gallery-overlay">Thajiwas Glacier</div>
-  </div>
-
-  <div class="gallery-item">
-    <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049366/tulipgallery_evimtk.webp" alt="Kashmir">
-    <div class="gallery-overlay">Tulip Garden</div>
-  </div>
-
-  <div class="gallery-item">
-    <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049359/sonamarggallery_aiatnn.webp" alt="Kashmir">
-    <div class="gallery-overlay">Sonamarg</div>
-  </div>
-
-  <div class="gallery-item">
-    <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049367/yusmarg_galery_coi2qt.webp" alt="Kashmir">
-    <div class="gallery-overlay">Yusmarg</div>
-  </div>
-
-  <div class="gallery-item">
-    <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049348/doodhpathrigallery_ljjzza.webp" alt="Kashmir">
-    <div class="gallery-overlay">Doodhpatri</div>
-  </div>
-
-  <div class="gallery-item">
-    <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049351/dachigam_iepqy8.webp" alt="Kashmir">
-    <div class="gallery-overlay">Dachigam</div>
-  </div>
-  <div class="gallery-item">
-    <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049352/mansabak_i35yil.webp" alt="Kashmir">
-    <div class="gallery-overlay">Manasbal Lake</div>
-  </div>
-
-  <div class="gallery-item">
-    <img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777049346/gangbal_j1w6oi.webp" alt="Kashmir">
-    <div class="gallery-overlay">Gangbal Lake</div>
-  </div>
-
-</div>
-</section>
-
-<section class="contact" id="contact">
-
-  <div class="section-title">
-    <h2>Contact Us</h2>
-    <p>Plan your dream trip to Kashmir. Send us a message and we will assist you.</p>
-  </div>
-
-  <div class="contact-container">
-
-    <!-- Contact Info -->
-    <div class="contact-info">
-
-      <div class="info-box">
-        <h3>📍 Address</h3>
-        <p>Bemina,Srinagar, Jammu & Kashmir, India</p>
-      </div>
-
-      <div class="info-box">
-        <h3>📞 Phone</h3>
-        <p>+91 9797969401</p>
-      </div>
-
-      <div class="info-box">
-        <h3>✉ Email</h3>
-        <p>traveliynbuddy@gmail.com</p>
-      </div>
-
-    </div>
-
-    <!-- Contact Form -->
-    <form class="contact-form" action="https://formsubmit.co/traveliynbuddy@gmail.com" method="POST">
-
-      <input type="text" placeholder="Your Name" name="Name" required>
-
-      <input type="email" placeholder="Your Email" name="email" required>
-
-      <input type="text" placeholder="Phone Number" name="Phone Number">
-      <input type="hidden" name="_captcha" value="false">
-
-
-      <input type="text" placeholder="Destinations" name="Destinations">
-
-      <textarea rows="5" placeholder="Your Message" name="Message"></textarea>
-
-      <button type="submit">Send Inquiry</button>
-
-    </form>
-
-  </div>
-
-</section>
-<footer class="footer">
-
-  <div class="footer-container">
-
-    <!-- Company -->
-    <div class="footer-box">
-      <h3>TraveliynBuddy</h3>
-      <p>We provide unforgettable travel experiences across Kashmir and Ladakh with the best service and support.</p>
-    </div>
-
-    <!-- Quick Links -->
-    <div class="footer-box">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#destinations">Destinations</a></li>
-        <li><a href="#packages">Tour Packages</a></li>
-        <li><a href="#Gallery">Gallery</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-
-    <!-- Registration -->
-    <div class="footer-registration">
-      <div class="reglogo"><img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777050854/jktourism_vetquh.webp" alt=""></div>
-      <p>Recognised by J&K Tourism Department</p>
-      <p>Registration Number : JKEA000004167</p>
-      
-     
-    </div>
-
-    <!-- Contact -->
-    <div class="footer-box">
-      <h3>Contact</h3>
-      <p>📍 Bemina, Srinagar, Jammu & Kashmir</p>
-      <p>📞 +91 9797969401</p>
-      <p>✉ traveliynbuddy@gmail.com</p>
-
-      <div class="social">
-        <a href="https://www.facebook.com/p/Traveliyn-Buddy-61560077924390/">Facebook</a>
-        <a href="https://www.instagram.com/traveliynbuddy/">Instagram</a>
-        <a href="https://wa.me/919797969401">WhatsApp</a>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <p>© 2026 Traveliyn Buddy | All Rights Reserved</p>
-  </div>
-
-</footer>
-<a href="https://wa.me/919797969401?text=Hello%20I%20want%20to%20book%20a%20tour%20package" class="whatsapp-float"><img src="https://res.cloudinary.com/devdcurg6/image/upload/v1777050924/whatsapplogo_ywftnx.webp" alt="" style="height: 60px;"></a>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="script.js"></script>
-
-</body>
+    <div><a href="https://www.facebook.com/p/Traveliyn-Buddy-61560077924390/">Facebook</a> &middot; <a href="https://www.instagram.com/traveliynbuddy/">Instagram</a></div></footer>
+    <dialog>
+      <button class="close" aria-label="Close">×</button>
+      <article></article>
+    </dialog>
+  </body>
 </html>
