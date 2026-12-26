@@ -228,9 +228,10 @@ for(const field of ['address','email','phone']){
 }
 const contactForm=$('#contact-form');
 if(ENQUIRY_EMAIL.trim()){
- contactForm.action='https://formsubmit.co/'+ENQUIRY_EMAIL.trim();
+
  $('#contact-form p').textContent='Your message will be sent to Traveliyn Buddy via FormSubmit.';
  $('#contact-form button').textContent='Send message';
+ connectEnquiry(contactForm);
 }else{
  contactForm.onsubmit=event=>{
   event.preventDefault();
