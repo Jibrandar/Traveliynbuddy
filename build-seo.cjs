@@ -10,7 +10,7 @@ const escape = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAl
 const brand = 'Traveliyn Buddy';
 const urls = new Set();
 const titles = new Set();
-const agency = {'@type':'TravelAgency','@id':origin+'#agency',name:brand,url:origin,...vm.runInNewContext(read('content/settings.js')+'\n({telephone:COMPANY.phone,email:COMPANY.email,address:COMPANY.address})')};
+const agency = {'@type':'TravelAgency','@id':origin+'#agency',name:brand,logo:origin+'images/traveliyn-buddy.png',url:origin,...vm.runInNewContext(read('content/settings.js')+'\n({telephone:COMPANY.phone,email:COMPANY.email,address:COMPANY.address})')};
 function publish(file,html,title,description,image,entity) {
  const url = origin+(file==='index.html'?'':file);
  const photo = origin+'images/'+image;
